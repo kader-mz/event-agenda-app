@@ -2,7 +2,7 @@ import React from "react";
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
-export default function ProfileScreen() {
+export default function ProfileScreen({ userId }) {
   const navigation = useNavigation();
 
   const handleLogout = () => {
@@ -11,7 +11,8 @@ export default function ProfileScreen() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>👤 Profil de Kader</Text>
+      <Text style={styles.text}>👤 Profil</Text>
+      <Text style={styles.userId}>ID Utilisateur : {userId}</Text>
 
       <TouchableOpacity style={styles.button} onPress={handleLogout}>
         <Text style={styles.buttonText}>Déconnexion</Text>

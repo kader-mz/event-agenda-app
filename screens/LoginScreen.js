@@ -28,7 +28,7 @@ export default function LoginScreen({ navigation }) {
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
       const user = userCredential.user;
       Alert.alert("✅ Succès", `Bienvenue ${user.email} !`);
-      navigation.replace("MainTabs"); // Redirige vers la page d’accueil
+      navigation.replace("MainTabs", { userId: user.uid }); // Redirige vers la page d’accueil
     } catch (error) {
       let message = "Une erreur est survenue.";
       if (error.code === "auth/invalid-credential") {
