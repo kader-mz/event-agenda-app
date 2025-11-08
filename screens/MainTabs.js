@@ -7,7 +7,9 @@ import FavorScreen from "./FavorScreen";
 
 const Tab = createBottomTabNavigator();
 
-export default function MainTabs() {
+export default function MainTabs({ route }) {
+  const { userId } = route.params;
+
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
@@ -23,9 +25,15 @@ export default function MainTabs() {
         },
       })}
     >
-      <Tab.Screen name="Home" component={HomeScreen} options={{ title: "Accueil" }} />
-      <Tab.Screen name="Profile" component={ProfileScreen} options={{ title: "Profil" }} />
-      <Tab.Screen name="Favor" component={FavorScreen} options={{ title: "Favoris" }} />
+      <Tab.Screen name="Home" options={{ title: "Accueil" }}>
+        {(props) => <HomeScreen {...props} userId={userId} />}
+      </Tab.Screen>
+      <Tab.Screen name="Profile" options={{ title: "Profil" }}>
+        {(props) => <ProfileScreen {...props} userId={userId} />}
+      </Tab.Screen>
+      <Tab.Screen name="Favor" options={{ title: "Favoris" }}>
+        {(props) => <FavorScreen {...props} userId={userId} />}
+      </Tab.Screen>
     </Tab.Navigator>
   );
 }

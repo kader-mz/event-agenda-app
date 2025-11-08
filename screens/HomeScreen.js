@@ -1,10 +1,11 @@
 import React from "react";
 import { View, Text, StyleSheet } from "react-native";
 
-export default function HomeScreen() {
+export default function HomeScreen({ userId }) {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>🏠 Bienvenue dans l'accueil Kader 🎉</Text>
+      <Text style={styles.text}>🏠 Bienvenue dans l'accueil 🎉</Text>
+      <Text style={styles.userId}>ID Utilisateur : {userId}</Text>
     </View>
   );
 }

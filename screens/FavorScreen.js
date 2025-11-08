@@ -1,10 +1,11 @@
 import React from "react";
 import { View, Text, StyleSheet } from "react-native";
 
-export default function FavorScreen() {
+export default function FavorScreen({ userId }) {
   return (
     <View style={styles.container}>
       <Text style={styles.text}>⭐ Vos favoris apparaîtront ici !</Text>
+      <Text style={styles.userId}>ID Utilisateur : {userId}</Text>
     </View>
   );
 }
